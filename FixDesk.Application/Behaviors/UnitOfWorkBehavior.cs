@@ -1,4 +1,5 @@
-﻿using FixDesk.Application.Common.Interfaces;
+﻿using FixDesk.Application.Common.Abstractions;
+using FixDesk.Application.Common.Interfaces;
 using MediatR;
 
 namespace FixDesk.Application.Behaviors;

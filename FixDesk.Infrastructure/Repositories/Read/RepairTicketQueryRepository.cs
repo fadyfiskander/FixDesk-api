@@ -2,7 +2,7 @@ using System.Data;
 using System.Text.Json;
 using Dapper;
 using FixDesk.Application.RepairTickets.Dtos;
-using FixDesk.Application.RepairTickets.Queries;
+using FixDesk.Application.RepairTickets.Contracts;
 using FixDesk.Domain.Payments;
 using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.TicketQuotes;

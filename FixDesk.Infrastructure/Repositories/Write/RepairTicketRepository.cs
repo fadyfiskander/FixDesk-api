@@ -14,6 +14,16 @@ namespace FixDesk.Infrastructure.Repositories.Write
         {
         }
 
+        // Aggregate roots are loaded with their children: aggregate methods (quotes, payments,
+        // notes, history) enforce their rules against the full graph.
+        public override async Task<RepairTicket?> GetByIdAsync(RepairTicketId id, CancellationToken cancellationToken = default) =>
+            await _context.Set<RepairTicket>()
+                .Include(t => t.Quotes)
+                .Include(t => t.Payments)
+                .Include(t => t.Notes)
+                .Include(t => t.StatusHistory)
+                .SingleOrDefaultAsync(t => t.Id == id, cancellationToken);
+
         public override async Task UpdateAsync(RepairTicket entity, CancellationToken cancellationToken = default)
         {
             // Root-only state assignment: EntityEntry.State does not recurse into children.

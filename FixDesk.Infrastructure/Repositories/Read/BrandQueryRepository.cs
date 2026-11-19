@@ -1,6 +1,6 @@
 using Dapper;
 using FixDesk.Application.Brands.Dtos;
-using FixDesk.Application.Brands.Queries;
+using FixDesk.Application.Brands.Contracts;
 using FixDesk.Infrastructure.Persistence;
 
 namespace FixDesk.Infrastructure.Repositories.Read

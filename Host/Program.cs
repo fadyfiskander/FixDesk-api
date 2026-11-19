@@ -1,23 +1,54 @@
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
-using Photino.NET;
+using FixDesk.Application;
+using FixDesk.Infrastructure;
+using FixDesk.Infrastructure.Persistence;
+using Host.Common;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddApplicationService();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+// One place translates every domain/application error into the right HTTP status:
+// not found -> 404, business rule -> 409, invalid input -> 400, rest -> 500.
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseCors(s =>
+{
+    s.AllowAnyOrigin();
+    s.AllowAnyMethod();
+    s.AllowAnyHeader();
+});
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+}
+
+app.UseExceptionHandler();
+app.UseHttpsRedirection();
+app.UseAuthorization();
+
+app.MapControllers();
+
+// Local-first offline shop: the schema is ready before the first request.
+using (var scope = app.Services.CreateScope())
+{
+    await scope.ServiceProvider
+        .GetRequiredService<AppDbContext>()
+        .Database.MigrateAsync();
 }
 
 #region Photino.NET single-instance lock and window
@@ -43,11 +74,5 @@ if (app.Environment.IsDevelopment())
 //    app.StopAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
 //}
 #endregion
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
 
 app.Run();

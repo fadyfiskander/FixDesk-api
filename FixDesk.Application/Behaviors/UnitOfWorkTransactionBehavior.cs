@@ -1,4 +1,5 @@
 ﻿
+using FixDesk.Application.Common.Abstractions;
 using FixDesk.Application.Common.Interfaces;
 using MediatR;
 using Microsoft.Extensions.Logging;

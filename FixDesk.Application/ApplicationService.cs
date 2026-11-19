@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FixDesk.Application.Common.Behaviors;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FixDesk.Application
 {
@@ -7,6 +9,7 @@ namespace FixDesk.Application
         public static IServiceCollection AddApplicationService(this IServiceCollection service)
         {
             service.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ApplicationService).Assembly));
+            service.AddTransient(typeof(IPipelineBehavior<,>), typeof(SaveChangesBehavior<,>));
             return service;
         }
     }

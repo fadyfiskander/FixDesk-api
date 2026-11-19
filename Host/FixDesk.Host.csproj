@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FixDesk.Application\FixDesk.Application.csproj" />
+    <ProjectReference Include="..\FixDesk.Infrastructure\FixDesk.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

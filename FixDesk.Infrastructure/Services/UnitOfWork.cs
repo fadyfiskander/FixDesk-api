@@ -1,5 +1,5 @@
 ﻿
-using FixDesk.Application.Common.Interfaces;
+using FixDesk.Application.Common.Abstractions;
 using FixDesk.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;

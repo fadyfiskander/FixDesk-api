@@ -1,7 +1,7 @@
 using System.Data;
 using Dapper;
 using FixDesk.Application.RepairTickets.Dtos;
-using FixDesk.Application.RepairTickets.Queries;
+using FixDesk.Application.RepairTickets.Contracts;
 using FixDesk.Infrastructure.Persistence;
 
 namespace FixDesk.Infrastructure.Repositories.Read

@@ -14,6 +14,9 @@ namespace FixDesk.Infrastructure.Repositories.Write
             _context = context;
         }
 
+        public async virtual Task<TEntity?> GetByIdAsync(TKey id, CancellationToken cancellationToken = default) =>
+            await _context.Set<TEntity>().FindAsync([id!], cancellationToken);
+
         public async virtual Task AddAsync(TEntity entity, CancellationToken cancellationToken = default) =>
             await _context.Set<TEntity>().AddAsync(entity, cancellationToken);
 

@@ -1,6 +1,6 @@
 using Dapper;
 using FixDesk.Application.Settings.Dtos;
-using FixDesk.Application.Settings.Queries;
+using FixDesk.Application.Settings.Contracts;
 using FixDesk.Domain.Settings;
 using FixDesk.Infrastructure.Persistence;
 

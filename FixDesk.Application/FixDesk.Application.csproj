@@ -10,6 +10,8 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageReference Include="MediatR" Version="12.5.0" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.14" />
+    <!-- PasswordHasher interface only (not the whole ASP.NET Identity stack) -->
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.14" />
   </ItemGroup>
 
   <ItemGroup>
