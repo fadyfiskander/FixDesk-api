@@ -2,6 +2,7 @@ using FixDesk.Application.Settings.Commands;
 using FixDesk.Application.Settings.Dtos;
 using FixDesk.Application.Settings.Queries;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Host.Controllers
@@ -9,6 +10,7 @@ namespace Host.Controllers
     // Single resource (one settings row); GET before the first save returns 404.
     [ApiController]
     [Route("api/settings")]
+    [Authorize(Roles = "Owner")]
     public sealed class ShopSettingsController(ISender sender) : ControllerBase
     {
         [HttpGet]
