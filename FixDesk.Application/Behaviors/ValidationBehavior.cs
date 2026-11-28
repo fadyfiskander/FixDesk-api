@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Abstractions;
 using FixDesk.Application.Common.Interfaces;
 using FluentValidation;
 using MediatR;
@@ -5,7 +6,7 @@ using MediatR;
 namespace FixDesk.Application.Behaviors;
 
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
-    where TRequest : IBaseCommand
+    where TRequest : ICommand
 {
     private readonly IEnumerable<IValidator<TRequest>> _validators;
 

@@ -1,12 +1,11 @@
 ﻿using FixDesk.Application.Common.Abstractions;
-using FixDesk.Application.Common.Interfaces;
 using MediatR;
 
 namespace FixDesk.Application.Behaviors;
 
 public class UnitOfWorkBehavior<TRequest, TResponse>
     : IPipelineBehavior<TRequest, TResponse>
-    where TRequest : IBaseCommand
+    where TRequest : ICommand
 {
     private readonly IUnitOfWork _unitOfWork;
 

@@ -2,6 +2,7 @@ using MediatR;
 
 namespace FixDesk.Application.Common.Abstractions
 {
+
     // Marks a command as a write flow. SaveChangesBehavior detects it (directly or through
     // ICommand<TResponse>) and saves automatically after the handler finishes.
     public interface ICommand : IRequest;
