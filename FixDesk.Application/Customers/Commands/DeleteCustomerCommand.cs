@@ -17,7 +17,7 @@ namespace FixDesk.Application.Customers.Commands
             var customer = Ensure.Found(
                 await customers.GetByIdAsync(new CustomerId(request.Id), cancellationToken), "Customer");
 
-            await customers.DeleteAsync(customer, cancellationToken);
+            await customers.RemoveAsync(customer, cancellationToken);
         }
     }
 }

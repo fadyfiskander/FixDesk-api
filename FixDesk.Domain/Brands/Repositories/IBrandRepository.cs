@@ -2,9 +2,11 @@ using FixDesk.Domain.Abstractions.Repositories;
 
 namespace FixDesk.Domain.Brands.Repositories
 {
-    // الـ Write (EF Core): إضافة/تعديل.
-    // ملاحظة: مفيش Soft Delete للـ Lookup — الحذف المنطقي هو Deactivate (IsActive = false).
-    public interface IBrandRepository : IRepository<Brand, BrandId>
+    // Write side (EF Core): add/update. Lookups are never removed; they switch off via Deactivate.
+    public interface IBrandRepository :
+        IAddRepository<Brand>,
+        IUpdateRepository<Brand>
     {
+        Task<Brand?> GetByIdAsync(BrandId id, CancellationToken cancellationToken = default);
     }
 }

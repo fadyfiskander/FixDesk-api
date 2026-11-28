@@ -2,8 +2,11 @@ using FixDesk.Domain.Abstractions.Repositories;
 
 namespace FixDesk.Domain.Technicians.Repositories
 {
-    // الـ Write (EF Core): إضافة/تعديل/تعطيل.
-    public interface ITechnicianRepository : IRepository<Technician, TechnicianId>
+    // Write side (EF Core): add/update. Technicians are never removed; they switch off via Deactivate.
+    public interface ITechnicianRepository :
+        IAddRepository<Technician>,
+        IUpdateRepository<Technician>
     {
+        Task<Technician?> GetByIdAsync(TechnicianId id, CancellationToken cancellationToken = default);
     }
 }

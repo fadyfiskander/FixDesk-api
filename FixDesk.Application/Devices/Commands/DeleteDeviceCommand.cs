@@ -17,7 +17,7 @@ namespace FixDesk.Application.Devices.Commands
             var device = Ensure.Found(
                 await devices.GetByIdAsync(new DeviceId(request.Id), cancellationToken), "Device");
 
-            await devices.DeleteAsync(device, cancellationToken);
+            await devices.RemoveAsync(device, cancellationToken);
         }
     }
 }
