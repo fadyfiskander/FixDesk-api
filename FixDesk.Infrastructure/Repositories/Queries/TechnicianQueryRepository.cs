@@ -63,7 +63,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
                 """;
 
             return await Connection.QueryFirstOrDefaultAsync<TechnicianDto>(
-                new CommandDefinition(sql, new { UserId = userId }, cancellationToken: cancellationToken));
+                new CommandDefinition(sql, new { UserId = UserId }, cancellationToken: cancellationToken));
         }
     }
 }

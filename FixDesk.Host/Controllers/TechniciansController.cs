@@ -28,10 +28,10 @@ namespace Host.Controllers
             return technician is null ? NotFound() : Ok(technician);
         }
 
-        [HttpGet("by-user/{userId:guid}")]
-        public async Task<ActionResult<TechnicianDto>> GetByUser(Guid userId, CancellationToken cancellationToken)
+        [HttpGet("me")]
+        public async Task<ActionResult<TechnicianDto>> GetMine(CancellationToken cancellationToken)
         {
-            var technician = await sender.Send(new GetTechnicianByUserQuery(userId), cancellationToken);
+            var technician = await sender.Send(new GetTechnicianByUserQuery(), cancellationToken);
             return technician is null ? NotFound() : Ok(technician);
         }
 

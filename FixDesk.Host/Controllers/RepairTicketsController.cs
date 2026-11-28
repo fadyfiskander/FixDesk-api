@@ -74,7 +74,7 @@ namespace Host.Controllers
             Guid id, TransitionRequest request, CancellationToken cancellationToken)
         {
             await sender.Send(new AdvanceTicketStateCommand(
-                id, request.TargetState, request.ByUserId,
+                id, request.TargetState,
                 request.WarrantyDays, request.AllowOutstandingBalance), cancellationToken);
             return NoContent();
         }
@@ -86,7 +86,7 @@ namespace Host.Controllers
             Guid id, SubmitQuoteRequest request, CancellationToken cancellationToken)
         {
             var quoteId = await sender.Send(
-                new SubmitTicketQuoteCommand(id, request.AmountInCents, request.Reason, request.ByUserId), cancellationToken);
+                new SubmitTicketQuoteCommand(id, request.AmountInCents, request.Reason), cancellationToken);
 
             var quotes = await sender.Send(new GetTicketQuotesQuery(id), cancellationToken);
             return CreatedAtAction(nameof(GetQuotes), new { id }, quotes.Single(q => q.Id == quoteId));
@@ -94,9 +94,9 @@ namespace Host.Controllers
 
         [HttpPost("{id:guid}/quotes/{quoteId:guid}/approve")]
         public async Task<IActionResult> ApproveQuote(
-            Guid id, Guid quoteId, ApproveQuoteRequest request, CancellationToken cancellationToken)
+            Guid id, Guid quoteId, CancellationToken cancellationToken)
         {
-            await sender.Send(new ApproveTicketQuoteCommand(id, quoteId, request.ByUserId), cancellationToken);
+            await sender.Send(new ApproveTicketQuoteCommand(id, quoteId), cancellationToken);
             return NoContent();
         }
 
@@ -105,7 +105,7 @@ namespace Host.Controllers
             Guid id, Guid quoteId, RejectQuoteRequest request, CancellationToken cancellationToken)
         {
             await sender.Send(
-                new RejectTicketQuoteCommand(id, quoteId, request.ByUserId, request.RejectReason), cancellationToken);
+                new RejectTicketQuoteCommand(id, quoteId, request.RejectReason), cancellationToken);
             return NoContent();
         }
 
@@ -116,7 +116,7 @@ namespace Host.Controllers
             Guid id, AddPaymentRequest request, CancellationToken cancellationToken)
         {
             var paymentId = await sender.Send(
-                new AddTicketPaymentCommand(id, request.AmountInCents, request.ByUserId), cancellationToken);
+                new AddTicketPaymentCommand(id, request.AmountInCents), cancellationToken);
 
             var payments = await sender.Send(new GetTicketPaymentsQuery(id), cancellationToken);
             return CreatedAtAction(nameof(GetPayments), new { id }, payments.Single(p => p.Id == paymentId));
@@ -127,7 +127,7 @@ namespace Host.Controllers
             Guid id, Guid originalPaymentId, AddReversalRequest request, CancellationToken cancellationToken)
         {
             var paymentId = await sender.Send(
-                new AddTicketPaymentReversalCommand(id, originalPaymentId, request.AmountInCents, request.ByUserId), cancellationToken);
+                new AddTicketPaymentReversalCommand(id, originalPaymentId, request.AmountInCents), cancellationToken);
 
             var payments = await sender.Send(new GetTicketPaymentsQuery(id), cancellationToken);
             return CreatedAtAction(nameof(GetPayments), new { id }, payments.Single(p => p.Id == paymentId));
@@ -140,7 +140,7 @@ namespace Host.Controllers
             Guid id, AddNoteRequest request, CancellationToken cancellationToken)
         {
             var noteId = await sender.Send(
-                new AddTicketNoteCommand(id, request.Content, request.ByUserId), cancellationToken);
+                new AddTicketNoteCommand(id, request.Content), cancellationToken);
 
             var notes = await sender.Send(new GetTicketNotesQuery(id), cancellationToken);
             return CreatedAtAction(nameof(GetNotes), new { id }, notes.Single(n => n.Id == noteId));
@@ -218,21 +218,18 @@ namespace Host.Controllers
 
     public sealed record TransitionRequest(
         RepairTicketState TargetState,
-        Guid ByUserId,
         int? WarrantyDays = null,
         bool AllowOutstandingBalance = false);
 
-    public sealed record SubmitQuoteRequest(long AmountInCents, string Reason, Guid ByUserId);
+    public sealed record SubmitQuoteRequest(long AmountInCents, string Reason);
 
-    public sealed record ApproveQuoteRequest(Guid ByUserId);
+    public sealed record RejectQuoteRequest(string? RejectReason = null);
 
-    public sealed record RejectQuoteRequest(Guid ByUserId, string? RejectReason = null);
+    public sealed record AddPaymentRequest(long AmountInCents);
 
-    public sealed record AddPaymentRequest(long AmountInCents, Guid ByUserId);
+    public sealed record AddReversalRequest(long AmountInCents);
 
-    public sealed record AddReversalRequest(long AmountInCents, Guid ByUserId);
-
-    public sealed record AddNoteRequest(string Content, Guid ByUserId);
+    public sealed record AddNoteRequest(string Content);
 
     public sealed record UpdateDiagnosisRequest(string Diagnosis);
 
