@@ -18,4 +18,8 @@
     <ProjectReference Include="..\FixDesk.Domain\FixDesk.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Settings\Contracts\" />
+  </ItemGroup>
+
 </Project>

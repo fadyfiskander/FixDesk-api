@@ -4,7 +4,6 @@ using FixDesk.Domain.Customers;
 using FixDesk.Domain.Devices;
 using FixDesk.Domain.Identity;
 using FixDesk.Domain.RepairTickets;
-using FixDesk.Domain.Settings;
 using FixDesk.Domain.Technicians;
 using Microsoft.EntityFrameworkCore;
 
@@ -30,6 +29,5 @@ namespace FixDesk.Infrastructure.Persistence
         public DbSet<RepairTicket> RepairTickets => Set<RepairTicket>();
         public DbSet<User> Users => Set<User>();
         public DbSet<Technician> Technicians => Set<Technician>();
-        public DbSet<ShopSettings> ShopSettings => Set<ShopSettings>();
     }
 }

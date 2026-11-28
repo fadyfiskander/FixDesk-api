@@ -1,5 +1,5 @@
-using FixDesk.Application.Settings.Contracts;
 using FixDesk.Application.Common.Abstractions;
+using FixDesk.Application.Settings.Queries;
 using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.RepairTickets.Repositories;
 using MediatR;
@@ -23,12 +23,12 @@ namespace FixDesk.Application.RepairTickets.Commands
     public class OpenTicketCommandHandler(
         IRepairTicketRepository tickets,
         ITicketNumberSequence ticketNumbers,
-        IShopSettingsQueryRepository settings)
+        ISender sender)
         : IRequestHandler<OpenTicketCommand, Guid>
     {
         public async Task<Guid> Handle(OpenTicketCommand request, CancellationToken cancellationToken)
         {
-            var shopSettings = await settings.GetAsync(cancellationToken);
+            var shopSettings = await sender.Send(new GetShopSettingsQuery(), cancellationToken);
             var inspectionFee = request.InspectionFeeInCents
                 ?? (shopSettings is { InspectionFeeEnabled: true }
                     ? shopSettings.DefaultInspectionFeeInCents

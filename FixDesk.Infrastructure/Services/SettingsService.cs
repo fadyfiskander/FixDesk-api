@@ -132,12 +132,16 @@ internal sealed class SettingsService : ISettingsService
         }
     }
 
+    public async Task<ShopSettings> CreateDefaultAsync()
+        => CreateDefaultSettings();
+
     private static ShopSettings CreateDefaultSettings()
     {
         return new ShopSettings(
             ShopName: "محل جديد",
             PhoneNumber: null,
             Address: null,
+            UpdateAt: DateTime.UtcNow,
             Inspection: new InspectionSettings(
                 IsEnabled: false,
                 DefaultFeeInCents: 0));

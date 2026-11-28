@@ -6,5 +6,6 @@ namespace FixDesk.Application.Common.Interfaces
     {
         Task<ShopSettings> GetSettingsAsync(CancellationToken cancellationToken);
         Task UpdateSettingsAsync(ShopSettings settings, CancellationToken cancellationToken);
+        Task<ShopSettings> CreateDefaultAsync();
     }
 }

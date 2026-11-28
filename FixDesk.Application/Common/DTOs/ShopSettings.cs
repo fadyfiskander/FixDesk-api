@@ -8,8 +8,9 @@ public record ShopSettings(
     string ShopName,
     string? PhoneNumber,
     string? Address,
+    DateTime UpdateAt,
     InspectionSettings Inspection);
 
 public record InspectionSettings(
     bool IsEnabled,
-    int DefaultFeeInCents);
+    int DefaultFeeInCents = 500);

@@ -7,7 +7,6 @@ using FixDesk.Application.Devices.Contracts;
 using FixDesk.Application.Identity.Contracts;
 using FixDesk.Application.RepairTickets;
 using FixDesk.Application.RepairTickets.Contracts;
-using FixDesk.Application.Settings.Contracts;
 using FixDesk.Application.Technicians.Contracts;
 using FixDesk.Domain.Brands.Repositories;
 using FixDesk.Domain.Categories.Repositories;
@@ -15,7 +14,6 @@ using FixDesk.Domain.Customers.Repositories;
 using FixDesk.Domain.Devices.Repositories;
 using FixDesk.Domain.Identity.Repositories;
 using FixDesk.Domain.RepairTickets.Repositories;
-using FixDesk.Domain.Settings.Repositories;
 using FixDesk.Domain.Technicians.Repositories;
 using FixDesk.Infrastructure.Authentication;
 using FixDesk.Infrastructure.Persistence;
@@ -98,7 +96,6 @@ namespace FixDesk.Infrastructure
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ITechnicianRepository, TechnicianRepository>();
             services.AddScoped<IRepairTicketRepository, RepairTicketRepository>();
-            services.AddScoped<IShopSettingsRepository, ShopSettingsRepository>();
 
             // Application persistence boundary + ticket numbering.
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -115,7 +112,6 @@ namespace FixDesk.Infrastructure
             services.AddScoped<ICategoryQueryRepository, CategoryQueryRepository>();
             services.AddScoped<IUserQueryRepository, UserQueryRepository>();
             services.AddScoped<ITechnicianQueryRepository, TechnicianQueryRepository>();
-            services.AddScoped<IShopSettingsQueryRepository, ShopSettingsQueryRepository>();
             services.AddScoped<IRepairTicketQueryRepository, RepairTicketQueryRepository>();
 
             // Child collections are also readable on their own (for screens that do not

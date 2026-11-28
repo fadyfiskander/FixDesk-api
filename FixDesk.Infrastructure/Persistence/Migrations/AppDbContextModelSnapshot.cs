@@ -334,41 +334,6 @@ namespace FixDesk.Infrastructure.Persistence.Migrations
                     b.ToTable("TicketStatusHistory", (string)null);
                 });
 
-            modelBuilder.Entity("FixDesk.Domain.Settings.ShopSettings", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Address")
-                        .HasMaxLength(300)
-                        .HasColumnType("TEXT");
-
-                    b.Property<long?>("DefaultInspectionFeeInCents")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("InspectionFeeEnabled")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasMaxLength(50)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("ShopName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("TEXT");
-
-                    b.Property<long>("UpdatedAtUtc")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<Guid?>("UpdatedByUserId")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ShopSettings", (string)null);
-                });
-
             modelBuilder.Entity("FixDesk.Domain.Technicians.Technician", b =>
                 {
                     b.Property<Guid>("Id")
