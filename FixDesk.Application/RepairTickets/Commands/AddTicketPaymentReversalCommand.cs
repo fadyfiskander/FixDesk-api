@@ -1,5 +1,6 @@
 using FixDesk.Application.Common;
 using FixDesk.Application.Common.Abstractions;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.RepairTickets.Repositories;
 using MediatR;
@@ -7,14 +8,14 @@ using MediatR;
 namespace FixDesk.Application.RepairTickets.Commands
 {
     // Corrects an existing payment by chaining a reversal entry onto it.
+    // The recorder is the authenticated user (UserId), never a request parameter.
     public record AddTicketPaymentReversalCommand(
         Guid TicketId,
         Guid OriginalPaymentId,
-        long AmountInCents,
-        Guid ByUserId) : ICommand<Guid>;
+        long AmountInCents) : ICommand<Guid>;
 
-    public class AddTicketPaymentReversalCommandHandler(IRepairTicketRepository tickets)
-        : IRequestHandler<AddTicketPaymentReversalCommand, Guid>
+    public class AddTicketPaymentReversalCommandHandler(IRepairTicketRepository tickets, ICurrentUserContext currentUser)
+        : BaseCommand(currentUser), IRequestHandler<AddTicketPaymentReversalCommand, Guid>
     {
         public async Task<Guid> Handle(AddTicketPaymentReversalCommand request, CancellationToken cancellationToken)
         {
@@ -23,7 +24,7 @@ namespace FixDesk.Application.RepairTickets.Commands
 
             var payment = ticket.RecordPayment(
                 request.AmountInCents,
-                request.ByUserId,
+                UserId,
                 DateTime.UtcNow,
                 Domain.Payments.PaymentType.Reversal,
                 request.OriginalPaymentId);

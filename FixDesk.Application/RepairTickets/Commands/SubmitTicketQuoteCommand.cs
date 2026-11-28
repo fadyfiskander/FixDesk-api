@@ -1,5 +1,6 @@
 using FixDesk.Application.Common;
 using FixDesk.Application.Common.Abstractions;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.RepairTickets.Repositories;
 using MediatR;
@@ -7,14 +8,14 @@ using MediatR;
 namespace FixDesk.Application.RepairTickets.Commands
 {
     // New quote version: previous pending/approved versions become Superseded automatically.
+    // The author is the authenticated user (UserId), never a request parameter.
     public record SubmitTicketQuoteCommand(
         Guid TicketId,
         long AmountInCents,
-        string Reason,
-        Guid ByUserId) : ICommand<Guid>;
+        string Reason) : ICommand<Guid>;
 
-    public class SubmitTicketQuoteCommandHandler(IRepairTicketRepository tickets)
-        : IRequestHandler<SubmitTicketQuoteCommand, Guid>
+    public class SubmitTicketQuoteCommandHandler(IRepairTicketRepository tickets, ICurrentUserContext currentUser)
+        : BaseCommand(currentUser), IRequestHandler<SubmitTicketQuoteCommand, Guid>
     {
         public async Task<Guid> Handle(SubmitTicketQuoteCommand request, CancellationToken cancellationToken)
         {
@@ -24,7 +25,7 @@ namespace FixDesk.Application.RepairTickets.Commands
             var quote = ticket.SubmitQuote(
                 request.AmountInCents,
                 request.Reason,
-                request.ByUserId,
+                UserId,
                 DateTime.UtcNow);
 
             await tickets.UpdateAsync(ticket, cancellationToken);

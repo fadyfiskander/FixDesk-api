@@ -12,7 +12,8 @@ namespace FixDesk.Application.Technicians.Contracts
         // Picker of active technicians on the ticket screen.
         Task<IReadOnlyList<TechnicianDto>> GetAllActiveAsync(CancellationToken cancellationToken = default);
 
-        // The technician linked to a system account (may be absent).
-        Task<TechnicianDto?> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
+        // The technician linked to the authenticated account (may be absent).
+        // The user id comes from the session context, not a parameter.
+        Task<TechnicianDto?> GetCurrentAsync(CancellationToken cancellationToken = default);
     }
 }

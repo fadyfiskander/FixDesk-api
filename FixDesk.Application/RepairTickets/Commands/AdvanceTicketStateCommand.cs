@@ -1,5 +1,6 @@
 using FixDesk.Application.Common;
 using FixDesk.Application.Common.Abstractions;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.RepairTickets.Repositories;
 using MediatR;
@@ -10,15 +11,15 @@ namespace FixDesk.Application.RepairTickets.Commands
     // state machine, the approved-quote rule and the outstanding-balance rule.
     // WarrantyDays matters only for Delivering; AllowOutstandingBalance is the
     // owner's explicit exception to deliver an unpaid ticket.
+    // The actor is the authenticated user (UserId), never a request parameter.
     public record AdvanceTicketStateCommand(
         Guid TicketId,
         RepairTicketState TargetState,
-        Guid ByUserId,
         int? WarrantyDays = null,
         bool AllowOutstandingBalance = false) : ICommand;
 
-    public class AdvanceTicketStateCommandHandler(IRepairTicketRepository tickets)
-        : IRequestHandler<AdvanceTicketStateCommand>
+    public class AdvanceTicketStateCommandHandler(IRepairTicketRepository tickets, ICurrentUserContext currentUser)
+        : BaseCommand(currentUser), IRequestHandler<AdvanceTicketStateCommand>
     {
         public async Task Handle(AdvanceTicketStateCommand request, CancellationToken cancellationToken)
         {
@@ -27,7 +28,7 @@ namespace FixDesk.Application.RepairTickets.Commands
 
             ticket.TransitionTo(
                 request.TargetState,
-                request.ByUserId,
+                UserId,
                 DateTime.UtcNow,
                 request.WarrantyDays,
                 request.AllowOutstandingBalance);
