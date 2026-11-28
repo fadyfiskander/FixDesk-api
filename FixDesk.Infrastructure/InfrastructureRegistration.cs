@@ -19,8 +19,8 @@ using FixDesk.Domain.Settings.Repositories;
 using FixDesk.Domain.Technicians.Repositories;
 using FixDesk.Infrastructure.Authentication;
 using FixDesk.Infrastructure.Persistence;
-using FixDesk.Infrastructure.Repositories.Read;
-using FixDesk.Infrastructure.Repositories.Write;
+using FixDesk.Infrastructure.Repositories.Commands;
+using FixDesk.Infrastructure.Repositories.Queries;
 using FixDesk.Infrastructure.Services;
 using Identity.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -105,6 +105,10 @@ namespace FixDesk.Infrastructure
             services.AddScoped<ITicketNumberSequence, TicketNumberSequence>();
 
             // ===== Read side (Dapper -> DTOs of the Application layer) =====
+            // SQLite stores Guid/DateTime/bool/enum with EF Core's converters; Dapper needs
+            // the matching handlers to map a row straight to a DTO record.
+            DapperConfiguration.Register();
+
             services.AddScoped<ICustomerQueryRepository, CustomerQueryRepository>();
             services.AddScoped<IDeviceQueryRepository, DeviceQueryRepository>();
             services.AddScoped<IBrandQueryRepository, BrandQueryRepository>();
@@ -114,16 +118,14 @@ namespace FixDesk.Infrastructure
             services.AddScoped<IShopSettingsQueryRepository, ShopSettingsQueryRepository>();
             services.AddScoped<IRepairTicketQueryRepository, RepairTicketQueryRepository>();
 
-            // The ticket detail composes children through their concrete repositories,
-            // so the interface registrations share the same instance per scope.
-            services.AddScoped<TicketQuoteQueryRepository>();
-            services.AddScoped<ITicketQuoteQueryRepository>(sp => sp.GetRequiredService<TicketQuoteQueryRepository>());
-            services.AddScoped<PaymentQueryRepository>();
-            services.AddScoped<IPaymentQueryRepository>(sp => sp.GetRequiredService<PaymentQueryRepository>());
-            services.AddScoped<TicketNoteQueryRepository>();
-            services.AddScoped<ITicketNoteQueryRepository>(sp => sp.GetRequiredService<TicketNoteQueryRepository>());
-            services.AddScoped<TicketStatusHistoryQueryRepository>();
-            services.AddScoped<ITicketStatusHistoryQueryRepository>(sp => sp.GetRequiredService<TicketStatusHistoryQueryRepository>());
+            // Child collections are also readable on their own (for screens that do not
+            // need the whole ticket); the ticket detail itself reads them in one round trip.
+            services.AddScoped<ITicketQuoteQueryRepository, TicketQuoteQueryRepository>();
+            services.AddScoped<IPaymentQueryRepository, PaymentQueryRepository>();
+            services.AddScoped<ITicketNoteQueryRepository, TicketNoteQueryRepository>();
+            services.AddScoped<ITicketStatusHistoryQueryRepository, TicketStatusHistoryQueryRepository>();
+
+            services.AddScoped<ISettingsService, SettingsService>();
 
             return services;
         }
