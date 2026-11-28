@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Abstractions.Repositories;
 using FixDesk.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +17,28 @@ namespace FixDesk.Infrastructure.Repositories.Commands.Bases
         protected readonly AppDbContext Context;
         protected DbSet<TEntity> Set => Context.Set<TEntity>();
 
-        protected WriteRepository(AppDbContext context) => Context = context;
+        // Session access for the write side, mirroring QueryRepository: concrete repositories
+        // pull whatever they need (user id, role, ...) from here instead of method parameters.
+        protected readonly ICurrentUserContext CurrentUser;
+
+        protected WriteRepository(AppDbContext context, ICurrentUserContext currentUser)
+        {
+            Context = context;
+            CurrentUser = currentUser;
+        }
+
+        // Convenience for repositories that only need the identity, mirroring QueryRepository.
+        public Guid UserId
+        {
+            get
+            {
+                var userId = CurrentUser.UserId;
+                if (userId == Guid.Empty)
+                    throw new ArgumentNullException(nameof(userId), "UserId is not valid.");
+
+                return userId;
+            }
+        }
 
         public async virtual Task AddAsync(TEntity entity, CancellationToken cancellationToken = default)
             => await Set.AddAsync(entity, cancellationToken);

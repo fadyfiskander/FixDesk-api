@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Customers;
 using FixDesk.Domain.Customers.Repositories;
 using FixDesk.Infrastructure.Persistence;
@@ -7,7 +8,8 @@ namespace FixDesk.Infrastructure.Repositories.Commands
 {
     internal sealed class CustomerRepository : WriteRepository<Customer>, ICustomerRepository
     {
-        public CustomerRepository(AppDbContext context) : base(context)
+        public CustomerRepository(AppDbContext context, ICurrentUserContext currentUser)
+            : base(context, currentUser)
         {
         }
 

@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Categories;
 using FixDesk.Domain.Categories.Repositories;
 using FixDesk.Infrastructure.Persistence;
@@ -7,7 +8,8 @@ namespace FixDesk.Infrastructure.Repositories.Commands
 {
     internal sealed class CategoryRepository : WriteRepository<Category>, ICategoryRepository
     {
-        public CategoryRepository(AppDbContext context) : base(context)
+        public CategoryRepository(AppDbContext context, ICurrentUserContext currentUser)
+            : base(context, currentUser)
         {
         }
 

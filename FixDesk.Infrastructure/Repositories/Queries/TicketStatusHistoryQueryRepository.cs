@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.RepairTickets.Contracts;
 using FixDesk.Application.RepairTickets.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -11,7 +12,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
         private const string HistoryColumns =
             "Id, RepairTicketId, FromState, ToState, ChangedByUserId, ChangedAtUtc";
 
-        public TicketStatusHistoryQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public TicketStatusHistoryQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

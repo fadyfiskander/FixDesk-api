@@ -1,6 +1,7 @@
 using Dapper;
 using FixDesk.Application.Categories.Contracts;
 using FixDesk.Application.Categories.Dtos;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Infrastructure.Persistence;
 using FixDesk.Infrastructure.Repositories.Queries.Bases;
 
@@ -10,7 +11,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
     {
         private const string CategoryColumns = "Id, Name, IsActive";
 
-        public CategoryQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public CategoryQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

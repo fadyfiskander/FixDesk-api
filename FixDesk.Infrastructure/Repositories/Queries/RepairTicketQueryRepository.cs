@@ -1,6 +1,5 @@
-using System.Data;
-using System.Text.Json;
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.RepairTickets.Contracts;
 using FixDesk.Application.RepairTickets.Dtos;
 using FixDesk.Domain.Payments;
@@ -8,6 +7,8 @@ using FixDesk.Domain.RepairTickets;
 using FixDesk.Domain.TicketQuotes;
 using FixDesk.Infrastructure.Persistence;
 using FixDesk.Infrastructure.Repositories.Queries.Bases;
+using System.Data;
+using System.Text.Json;
 
 namespace FixDesk.Infrastructure.Repositories.Queries
 {
@@ -97,7 +98,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
 
         private static readonly JsonSerializerOptions ReadJsonOptions = new(JsonSerializerDefaults.Web);
 
-        public RepairTicketQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public RepairTicketQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Abstractions;
 using FixDesk.Domain.Payments;
 using FixDesk.Domain.RepairTickets;
@@ -11,7 +12,8 @@ namespace FixDesk.Infrastructure.Repositories.Commands
 {
     internal sealed class RepairTicketRepository : WriteRepository<RepairTicket>, IRepairTicketRepository
     {
-        public RepairTicketRepository(AppDbContext context) : base(context)
+        public RepairTicketRepository(AppDbContext context, ICurrentUserContext currentUser)
+            : base(context, currentUser)
         {
         }
 

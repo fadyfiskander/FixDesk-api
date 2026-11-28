@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.Devices.Contracts;
 using FixDesk.Application.Devices.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -24,7 +25,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
             JOIN {TableCustomers} cu ON cu.Id = d.CustomerId
             """;
 
-        public DeviceQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public DeviceQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.Customers.Contracts;
 using FixDesk.Application.Customers.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -14,7 +15,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
         private const string CustomerSummaryColumns =
             "Id, Name, PhoneNumber, SecondaryPhoneNumber, Email, Notes";
 
-        public CustomerQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public CustomerQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

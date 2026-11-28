@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Brands;
 using FixDesk.Domain.Brands.Repositories;
 using FixDesk.Infrastructure.Persistence;
@@ -7,7 +8,8 @@ namespace FixDesk.Infrastructure.Repositories.Commands
 {
     internal sealed class BrandRepository : WriteRepository<Brand>, IBrandRepository
     {
-        public BrandRepository(AppDbContext context) : base(context)
+        public BrandRepository(AppDbContext context, ICurrentUserContext currentUser)
+            : base(context, currentUser)
         {
         }
 

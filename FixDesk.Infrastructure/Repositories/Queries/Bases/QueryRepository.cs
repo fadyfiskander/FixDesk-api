@@ -1,4 +1,5 @@
 using System.Data.Common;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Infrastructure.Persistence;
 
 namespace FixDesk.Infrastructure.Repositories.Queries.Bases
@@ -9,6 +10,10 @@ namespace FixDesk.Infrastructure.Repositories.Queries.Bases
     public abstract class QueryRepository
     {
         protected readonly DbConnection Connection;
+
+        // Session access for the read side: concrete repositories pull whatever they need
+        // (user id, role, ...) from here instead of receiving it as a method parameter.
+        protected readonly ICurrentUserContext CurrentUser;
 
         protected const string TableCustomers = "Customers";
         protected const string TableDevices = "Devices";
@@ -23,9 +28,22 @@ namespace FixDesk.Infrastructure.Repositories.Queries.Bases
         protected const string TableTicketNotes = "TicketNotes";
         protected const string TableTicketStatusHistory = "TicketStatusHistory";
 
-        protected QueryRepository(ISqliteConnectionFactory connectionFactory)
+        public Guid UserId
+        {
+            get
+            {
+                var userId = CurrentUser.UserId;
+                if (userId == Guid.Empty)
+                    throw new ArgumentNullException(nameof(userId), "UserId is not valid.");
+
+                return userId;
+            }
+        }
+
+        protected QueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser)
         {
             Connection = connectionFactory.CreateConnection();
+            CurrentUser = currentUser;
         }
     }
 }

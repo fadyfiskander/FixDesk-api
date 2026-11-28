@@ -1,6 +1,7 @@
 using Dapper;
 using FixDesk.Application.Brands.Contracts;
 using FixDesk.Application.Brands.Dtos;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Infrastructure.Persistence;
 using FixDesk.Infrastructure.Repositories.Queries.Bases;
 
@@ -10,7 +11,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
     {
         private const string BrandColumns = "Id, Name, IsActive";
 
-        public BrandQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public BrandQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

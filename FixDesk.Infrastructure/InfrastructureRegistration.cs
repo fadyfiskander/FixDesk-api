@@ -21,6 +21,7 @@ using FixDesk.Infrastructure.Repositories.Commands;
 using FixDesk.Infrastructure.Repositories.Queries;
 using FixDesk.Infrastructure.Services;
 using Identity.Infrastructure.Services;
+using Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -88,6 +89,11 @@ namespace FixDesk.Infrastructure
 
 
             services.AddScoped<ITokenGenerator, TokenGenerator>();
+
+            // Session context: the single, safe source of the current user/role for
+            // every use case and repository.
+            services.AddHttpContextAccessor();
+            services.AddScoped<ICurrentUserContext, CurrentUserContext>();
 
             services.AddScoped<ICustomerRepository, CustomerRepository>();
             services.AddScoped<IDeviceRepository, DeviceRepository>();

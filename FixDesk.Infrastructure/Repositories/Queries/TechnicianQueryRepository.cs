@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.Technicians.Contracts;
 using FixDesk.Application.Technicians.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -10,7 +11,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
     {
         private const string TechnicianColumns = "Id, FullName, PhoneNumber, UserId, IsActive";
 
-        public TechnicianQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public TechnicianQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 
@@ -53,7 +54,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
             return rows.ToList();
         }
 
-        public async Task<TechnicianDto?> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
+        public async Task<TechnicianDto?> GetCurrentAsync(CancellationToken cancellationToken = default)
         {
             var sql = $"""
                 SELECT {TechnicianColumns}

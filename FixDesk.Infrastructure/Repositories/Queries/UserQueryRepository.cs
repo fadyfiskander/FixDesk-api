@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.Identity.Contracts;
 using FixDesk.Application.Identity.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -11,7 +12,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
         // PasswordHash is never selected: authentication data must not leave persistence.
         private const string UserColumns = "Id, Username, DisplayName, Role, IsActive, CreatedAtUtc";
 
-        public UserQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public UserQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

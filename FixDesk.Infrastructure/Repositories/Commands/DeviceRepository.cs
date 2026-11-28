@@ -1,3 +1,4 @@
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Domain.Devices;
 using FixDesk.Domain.Devices.Repositories;
 using FixDesk.Infrastructure.Persistence;
@@ -7,7 +8,8 @@ namespace FixDesk.Infrastructure.Repositories.Commands
 {
     internal sealed class DeviceRepository : WriteRepository<Device>, IDeviceRepository
     {
-        public DeviceRepository(AppDbContext context) : base(context)
+        public DeviceRepository(AppDbContext context, ICurrentUserContext currentUser)
+            : base(context, currentUser)
         {
         }
 

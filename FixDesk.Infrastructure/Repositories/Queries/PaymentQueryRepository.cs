@@ -1,4 +1,5 @@
 using Dapper;
+using FixDesk.Application.Common.Interfaces;
 using FixDesk.Application.RepairTickets.Contracts;
 using FixDesk.Application.RepairTickets.Dtos;
 using FixDesk.Infrastructure.Persistence;
@@ -11,7 +12,7 @@ namespace FixDesk.Infrastructure.Repositories.Queries
         private const string PaymentColumns =
             "Id, RepairTicketId, Type, AmountInCents, OriginalPaymentId, CreatedByUserId, CreatedAtUtc";
 
-        public PaymentQueryRepository(ISqliteConnectionFactory connectionFactory) : base(connectionFactory)
+        public PaymentQueryRepository(ISqliteConnectionFactory connectionFactory, ICurrentUserContext currentUser) : base(connectionFactory, currentUser)
         {
         }
 

@@ -39,6 +39,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 app.UseHttpsRedirection();
+// Must run before UseAuthorization so HttpContext.User (and ICurrentUserContext) is populated.
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
